@@ -6,6 +6,17 @@ public static class iOSBuild
 {
     public static void Build()
     {
+        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.Bugfender.BugfenderGame");
+        PlayerSettings.iOS.appleDeveloperTeamID = "K88ZYCC29F";
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+        BuildForTarget(BuildTarget.iOS, "Builds/iOS");
+    }
+
+    public static void BuildSimulator()
+    {
+        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
         BuildForTarget(BuildTarget.iOS, "Builds/iOS");
     }
 
@@ -13,6 +24,10 @@ public static class iOSBuild
     {
         // Include ARM64 so the APK runs on 64-bit-only devices
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+        // Unity 6000.5 can omit UnityPlayerActivity from the merged manifest unless Activity entry is set
+        PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
+        // Allow HTTP to local Bugfender (http://10.0.2.2:3100/) — also set in Assets/Plugins/Android/AndroidManifest.xml
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
         BuildForTarget(BuildTarget.Android, "Builds/Android");
     }
 

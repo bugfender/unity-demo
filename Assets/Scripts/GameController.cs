@@ -39,7 +39,10 @@ public class GameController : MonoBehaviour
             score++;
             scoreText.text = score.ToString();
             if (score == 1 || score % 5 == 0)
+            {
                 Bugfender.Log($"Score: {score}");
+                BugfenderNetworkDemo.FireForGameplayEvent("score", score);
+            }
         }
 	}
 
@@ -47,6 +50,7 @@ public class GameController : MonoBehaviour
 	{
         Bugfender.Log($"Game over - final score: {score}");
         Bugfender.SendIssue("Game Over", $"The bug was fixed. Final score: {score}");
+        BugfenderNetworkDemo.FireForGameplayEvent("game-over", score);
         Debug.Log("End - The bug was fixed");
         gameOvertext.SetActive (true);
 		gameOver = true;
