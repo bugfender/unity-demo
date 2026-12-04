@@ -1,10 +1,11 @@
 {
   "dependencies": {
     "com.bugfender.unity": {
-      "version": "file:../../BugfenderSDK-Unity",
+      "version": "https://github.com/bugfender/BugfenderSDK-Unity.git#4.1.0",
       "depth": 0,
-      "source": "local",
-      "dependencies": {}
+      "source": "git",
+      "dependencies": {},
+      "hash": "5fb1a8f96257f528546df8759f83bde21ba3fe1a"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",

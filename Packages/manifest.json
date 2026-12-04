@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.bugfender.unity": "file:../../BugfenderSDK-Unity",
+    "com.bugfender.unity": "https://github.com/bugfender/BugfenderSDK-Unity.git#4.1.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.collab-proxy": "2.13.3",
